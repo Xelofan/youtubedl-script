@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>yt-dlp</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img src="logo.svg" alt="" width="22" height="22" />
+        <span>yt-dlp</span>
+      </div>
+      <div class="status">
+        <span id="platform" class="badge"></span>
+        <span id="ytdlp-version" class="badge muted">checking yt-dlp…</span>
+        <button id="update" class="ghost" title="Download or update yt-dlp">Update</button>
+        <button id="settings-toggle" class="ghost" title="Settings">Settings</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel">
+        <label class="label" for="urls">Links — one per line</label>
+        <textarea id="urls" spellcheck="false" placeholder="https://www.youtube.com/watch?v=…"></textarea>
+
+        <div class="row">
+          <div class="segmented" id="modes" role="group" aria-label="Format">
+            <button data-mode="video" class="active">Video (mp4)</button>
+            <button data-mode="audio">Audio (m4a)</button>
+            <button data-mode="mp3" id="mode-mp3">MP3</button>
+          </div>
+          <div class="segmented" id="sources" role="group" aria-label="Downloader">
+            <button data-via="ytdlp" class="active">yt-dlp</button>
+            <button data-via="cobalt" id="via-cobalt" hidden>cobalt</button>
+          </div>
+        </div>
+
+        <div class="row folder">
+          <span class="label">Save to</span>
+          <span id="out-dir" class="path"></span>
+          <button id="pick" class="ghost">Change</button>
+          <button id="open" class="ghost">Open</button>
+        </div>
+
+        <div class="row actions">
+          <button id="start" class="primary">Download</button>
+          <button id="cancel" class="danger" disabled>Stop</button>
+          <span id="hint" class="hint"></span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="queue-head">
+          <span class="label">Queue</span>
+          <button id="clear" class="ghost small">Clear finished</button>
+        </div>
+        <ul id="queue" class="queue"></ul>
+        <details id="log-box">
+          <summary class="label">Log</summary>
+          <pre id="log"></pre>
+        </details>
+      </section>
+    </main>
+
+    <dialog id="settings">
+      <form method="dialog" id="settings-form">
+        <h2>Settings</h2>
+
+        <label class="field">
+          <span>Output folder</span>
+          <input id="set-out-dir" type="text" placeholder="leave empty for ~/Downloads" />
+        </label>
+
+        <label class="field">
+          <span>ffmpeg binary (optional)</span>
+          <input id="set-ffmpeg" type="text" placeholder="/usr/local/bin/ffmpeg" />
+        </label>
+
+        <fieldset>
+          <legend>cobalt fallback</legend>
+          <label class="check">
+            <input id="set-cobalt-enabled" type="checkbox" />
+            <span>Enable cobalt downloads</span>
+          </label>
+          <label class="field">
+            <span>Instance URL</span>
+            <input id="set-cobalt-instance" type="text" placeholder="https://your-instance.example" />
+          </label>
+          <label class="field">
+            <span>API key (only if your instance needs one)</span>
+            <input id="set-cobalt-key" type="text" placeholder="unset" />
+          </label>
+          <p class="note">
+            cobalt's public API is bot-protected. Self-host an instance or ask an owner for access.
+          </p>
+        </fieldset>
+
+        <p id="set-info" class="note"></p>
+
+        <div class="row actions">
+          <button value="save" class="primary" id="settings-save">Save</button>
+          <button value="cancel" class="ghost">Cancel</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>

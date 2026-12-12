@@ -1,0 +1,49 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "yt-dlp Desktop",
+  "mainBinaryName": "ytdlp-desktop",
+  "version": "0.1.0",
+  "identifier": "com.xelofan.ytdlpdesktop",
+  "build": {
+    "frontendDist": "../ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "yt-dlp",
+        "width": 720,
+        "height": 620,
+        "minWidth": 560,
+        "minHeight": 460,
+        "resizable": true,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "Utility",
+    "shortDescription": "Minimal yt-dlp desktop app",
+    "longDescription": "A tiny cross-platform front-end that keeps yt-dlp up to date, downloads video or audio, and can fall back to a cobalt instance.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "macOS": {
+      "minimumSystemVersion": "12.0"
+    },
+    "linux": {
+      "deb": {
+        "depends": []
+      }
+    }
+  }
+}
